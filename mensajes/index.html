@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mensajes de la posada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for the hosts, same posada world as the invitation, calm and clear
+   IDEA the host's message plan: a calendar of five WhatsApp sends, each one already written per guest
+   PICTURE the five-stop message calendar across the top, today's stop lit, with how many are left at each
+   COLOUR deep wine ground, crimson band, gold for "toca hoy", WhatsApp green only on send buttons
+   TYPE Shrikhand titles + Figtree
+   LAYOUT laptop: calendar band, then queue of messages (left) beside add-guest form (right), full guest table, message editor; phone: stacked in that order */
+:root{color-scheme:dark;--bg:#2b0611;--panel:#3d0a19;--line:#ffffff1f;--red:#a3122b;--gold:#ffc53d;--ink:#fff4ea;--soft:#f0c6cc;--wa:#1fa855;--bub:#dcf8c6;--bubink:#132a13}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px)}
+p{margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{position:relative;background:radial-gradient(120% 120% at 20% 0%,#7c1028,#3a0818 60%,#2b0611);padding-top:84px}
+.picado{position:absolute;top:0;left:0;width:100%;height:72px;pointer-events:none}
+.sub{color:var(--soft);margin-top:8px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:22px}
+.stats div{background:#ffffff12;border-radius:14px;padding:12px 16px}
+.stats b{display:block;font:30px/1.1 Shrikhand,serif;color:var(--gold);white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.estado{font-size:14px;color:var(--soft);margin-top:14px}
+/* calendario */
+.plan{background:var(--red)}
+.plan .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+.plan .head p{color:#ffe3e6;max-width:44em;font-size:15px}
+.ruta{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;position:relative}
+.ruta::before{content:'';position:absolute;left:20px;right:20px;top:27px;height:3px;background:#ffffff40;border-radius:2px}
+.stop{all:unset;position:relative;scroll-snap-align:start;cursor:pointer;padding:0 4px 4px;display:block}
+.stop i{display:block;width:22px;height:22px;border-radius:50%;background:#7a0c20;border:3px solid #ffffff80;margin:16px 0 12px 8px;position:relative;z-index:1}
+.stop.pasado i{background:#fff4ea;border-color:#fff4ea}
+.stop.hoy i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px #ffc53d55}
+.stop .c{display:block;background:#7a0c20;border-radius:14px;padding:12px 14px;border:2px solid transparent;transition:background .2s,border-color .2s}
+.stop[aria-pressed=true] .c{background:#fff4ea;color:#3a0716;border-color:var(--gold)}
+.stop small{display:block;font-size:13px;font-weight:800;color:var(--gold)}
+.stop[aria-pressed=true] small{color:#a3122b}
+.stop b{display:block;font-size:16px;line-height:1.25;margin:2px 0}
+.stop span{display:block;font-size:13px;opacity:.85}
+.stop:focus-visible .c{outline:3px solid var(--gold);outline-offset:2px}
+/* cuerpo */
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--panel);border-radius:20px;padding:20px}
+.cola-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.cola-h p{color:var(--soft);font-size:15px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.who b{font-size:17px}
+.who span{display:block;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.t-familia{background:#ff3d8e33;color:#ff9cc4}
+.t-amigos{background:#22b8c633;color:#8be6ef}
+.t-trabajo{background:#ffc53d33;color:#ffd77a}
+.bub{grid-column:1/-1;background:var(--bub);color:var(--bubink);border-radius:14px 14px 14px 4px;padding:10px 14px;white-space:pre-wrap;font-size:15px;line-height:1.45;max-height:7.4em;overflow:hidden;cursor:pointer;position:relative}
+.bub.open{max-height:none}
+.bub:not(.open)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(#dcf8c600,var(--bub))}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:700 15px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;color:var(--ink);background:#ffffff1c;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.gold{background:var(--gold);color:#3a0716}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+.vacio{padding:22px 0 8px;color:var(--soft)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--gold);padding:8px 0}
+.hechos li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.hechos ul{list-style:none;margin:0;padding:0}
+form{display:grid;gap:12px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Figtree,sans-serif;color:var(--ink);background:#00000033;border:2px solid #ffffff38;border-radius:12px;padding:10px 12px;min-height:46px}
+select option{color:#000}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nota{font-size:14px;color:var(--soft)}
+/* tabla */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{min-height:40px;padding:6px 8px}
+td input[type=number]{width:4.5em}
+td .ph{white-space:nowrap}
+.chk{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin:0;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+.del.sure{background:#e3193b}
+.prog{white-space:nowrap;font-size:14px;color:var(--soft)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.ph-list code{background:#ffffff1c;padding:1px 6px;border-radius:6px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 10px;background:#fff4ea;color:#3a0716;font-weight:700;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;max-width:calc(100% - 32px);text-align:center;z-index:9}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:860px){.main,.ed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.ruta{grid-template-columns:repeat(5,minmax(170px,1fr))}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-size:13px;color:var(--soft);font-weight:700}
+}
+</style>
+</head>
+<body>
+<header class="band top">
+  <svg class="picado" id="picado" aria-hidden="true"></svg>
+  <div class="in">
+    <h1>Mensajes de la posada</h1>
+    <p class="sub">Familia Valle Crespo · sábado 12 de diciembre, 8:00 p.m. en punto</p>
+    <div class="stats" id="stats"></div>
+    <p class="estado" id="estado">Preparando tu lista…</p>
+  </div>
+</header>
+
+<section class="band plan">
+  <div class="in">
+    <div class="head">
+      <h2>Qué mandar y cuándo</h2>
+      <p>WhatsApp no deja programar envíos desde una página. Por eso aquí cada mensaje ya está escrito para cada invitado según quién es; el día que toca, solo tocas Enviar.</p>
+    </div>
+    <div class="ruta" id="ruta" role="group" aria-label="Calendario de mensajes"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in main">
+    <div class="card" aria-live="polite">
+      <div class="cola-h"><h2 id="colaT">Invitación</h2><p id="colaQ"></p></div>
+      <div id="cola"></div>
+      <details class="hechos" id="hechosD"><summary id="hechosS">Ya enviados</summary><ul id="hechos"></ul></details>
+    </div>
+    <div class="card">
+      <h2>Agregar invitado</h2>
+      <form id="alta" autocomplete="off" style="margin-top:14px">
+        <div><label for="fNom">Nombre como lo saludas</label><input id="fNom" required maxlength="40" placeholder="Ej. Tía Lupe, Familia López"></div>
+        <div><label for="fTel">WhatsApp (10 dígitos)</label><input id="fTel" type="tel" inputmode="numeric" maxlength="16" placeholder="983 123 4567"></div>
+        <div><label for="fTipo">¿Quién es?</label><select id="fTipo"><option value="familia">Familia (cariñoso)</option><option value="amigos">Amigos (relajado)</option><option value="trabajo">Trabajo o conocidos (formal)</option></select></div>
+        <div class="dos"><div><label for="fA">Adultos</label><input id="fA" type="number" min="0" max="30" value="2"></div><div><label for="fN">Niños</label><input id="fN" type="number" min="0" max="30" value="0"></div></div>
+        <button class="btn gold" type="submit">Agregar a la lista</button>
+      </form>
+      <details>
+        <summary>Pegar varios a la vez</summary>
+        <p class="nota" style="margin-bottom:8px">Uno por renglón: nombre, teléfono, tipo. El tipo puede ser familia, amigos o trabajo.</p>
+        <textarea id="pega" placeholder="Tía Lupe, 9831234567, familia&#10;Memo y Sofi, 9837654321, amigos&#10;Lic. Ramírez, 9830001122, trabajo" style="min-height:110px"></textarea>
+        <button class="btn" id="pegaB" style="margin-top:10px">Agregar la lista</button>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in card">
+    <h2>Todos los invitados</h2>
+    <p class="nota" style="margin:6px 0 10px">Marca quién va y quién ya pagó; con eso el calendario sabe a quién le toca cada recordatorio.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Invitado</th><th>WhatsApp</th><th>Adultos</th><th>Niños</th><th>¿Va?</th><th>Cooperación</th><th>Mensajes</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="vacio" id="tbV">Todavía no hay invitados. Agrega el primero arriba.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in card ed">
+    <div>
+      <h2>Editar los mensajes</h2>
+      <p class="nota" style="margin:8px 0 14px">Cada mensaje tiene tres versiones según quién lo recibe. Cambia lo que quieras; estas palabras se reemplazan solas:</p>
+      <p class="ph-list nota"><code>{nombre}</code> el nombre del invitado<br><code>{link}</code> su invitación con su nombre<br><code>{mapa}</code> la ubicación en Google Maps</p>
+      <div class="dos" style="margin-top:16px"><div><label for="eS">Mensaje</label><select id="eS"></select></div><div><label for="eT">Para</label><select id="eT"><option value="familia">Familia</option><option value="amigos">Amigos</option><option value="trabajo">Trabajo</option></select></div></div>
+    </div>
+    <div>
+      <label for="eX">Texto</label>
+      <textarea id="eX" style="min-height:220px"></textarea>
+      <div class="acts" style="margin-top:10px"><button class="btn gold" id="eG">Guardar mensaje</button><button class="btn" id="eR">Volver al original</button></div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const LINK='https://axelantoniosilverioconstantino-cmyk.github.io/posada-navidena/';
+const MAPA='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Av Efraín Aguilar 386, Campestre, 77030 Chetumal, Q.R.');
+const STG=[
+  {id:'inv',t:'Invitación',f:new Date(2026,11,3),cuando:'Jue 3 dic',quien:'A todos'},
+  {id:'coop',t:'Recordar la cooperación',f:new Date(2026,11,8),cuando:'Mar 8 dic',quien:'Los que no han pagado'},
+  {id:'man',t:'Un día antes',f:new Date(2026,11,11),cuando:'Vie 11 dic',quien:'Los que no dijeron que no'},
+  {id:'hoy',t:'¡Hoy es la posada!',f:new Date(2026,11,12),cuando:'Sáb 12 dic, mediodía',quien:'Los que confirmaron'},
+  {id:'gra',t:'Gracias por venir',f:new Date(2026,11,13),cuando:'Dom 13 dic',quien:'Los que fueron'}];
+const APLICA={inv:g=>g.estado!=='no',coop:g=>g.env.includes('inv')&&g.estado!=='no'&&!g.pago,man:g=>g.env.includes('inv')&&g.estado!=='no',hoy:g=>g.estado==='va',gra:g=>g.estado==='va'};
+const DEF={
+ inv:{familia:'¡Hola, {nombre}! 🎄\nCon mucho cariño los invitamos a nuestra posada el *sábado 12 de diciembre a las 8:00 p.m. en punto*, en Av. Efraín Aguilar #386, Col. Campestre.\nAbran su invitación y toquen el regalo 🎁\n{link}\n\nLos esperamos. Familia Valle Crespo',
+  amigos:'¡Qué onda, {nombre}! 🎉\nEl *sábado 12 de diciembre* hacemos posada en la casa, *8:00 p.m. en punto*. ¡No puedes faltar!\nAquí está tu invitación; ábrela y toca el regalo 🎁\n{link}',
+  trabajo:'Buen día, {nombre}.\nLa familia Valle Crespo tiene el gusto de invitarle a su posada navideña el *sábado 12 de diciembre a las 8:00 p.m.*, en Av. Efraín Aguilar #386, Col. Campestre.\nLos detalles y la forma de cooperar están en la invitación:\n{link}\n\nSerá un gusto contar con su presencia.'},
+ coop:{familia:'¡Hola, {nombre}! 😊 Les recordamos que la cooperación para la posada es de *$500 por adulto*; los niños no pagan. Los datos para depositar están en su invitación:\n{link}\nCuando depositen, mándennos su comprobante por aquí. ¡Gracias!',
+  amigos:'¡{nombre}! Recordatorio rápido: la coope de la posada es de *$500 por adulto* (niños gratis). Los datos para depositar están aquí 👇\n{link}\nMe mandas tu comprobante y listo 🙌',
+  trabajo:'Hola, {nombre}. Le recordamos amablemente que la cooperación para la posada es de $500 por adulto (los niños no pagan). Los datos de depósito están en la invitación:\n{link}\nMuchas gracias.'},
+ man:{familia:'¡Mañana es la posada, {nombre}! 🎄 Los esperamos a las *8:00 p.m. en punto* en Av. Efraín Aguilar #386, Col. Campestre.\nCómo llegar: {mapa}',
+  amigos:'¡Mañana es la posada! 🎉 Te esperamos a las *8:00 p.m. en punto*.\nUbicación: {mapa}',
+  trabajo:'Hola, {nombre}. Le recordamos que mañana sábado es la posada, a las 8:00 p.m., en Av. Efraín Aguilar #386, Col. Campestre.\nUbicación: {mapa}'},
+ hoy:{familia:'¡Hoy es el día, {nombre}! 🎄✨ Los esperamos a las 8:00 p.m. en punto. ¡Ya está todo listo!',
+  amigos:'¡Hoy es la posada! 🎉 Nos vemos a las 8:00 p.m. en punto, no llegues tarde 😄',
+  trabajo:'Buen día, {nombre}. Hoy le esperamos a las 8:00 p.m. en la posada. ¡Nos dará mucho gusto verle!'},
+ gra:{familia:'¡Gracias por acompañarnos anoche, {nombre}! 💛 La posada fue muy bonita gracias a ustedes. ¡Feliz Navidad!\nFamilia Valle Crespo',
+  amigos:'¡Gracias por venir anoche, {nombre}! 🎉 Estuvo increíble. ¡Feliz Navidad!',
+  trabajo:'Muchas gracias por acompañarnos en la posada, {nombre}. Le deseamos una muy feliz Navidad.\nFamilia Valle Crespo'}};
+const TIPO={familia:'Familia',amigos:'Amigos',trabajo:'Trabajo'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('es-MX');
+const pl=(n,a,b)=>n===1?a:b;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* papel picado */
+{const svg=$('#picado'),C=['#ff3d8e','#ffc53d','#22b8c6','#ff7a1f','#1ba36d','#b55cff'];
+ const draw=()=>{const W=svg.getBoundingClientRect().width||400,n=Math.ceil(W/54)+1;let s=`<path d="M0 4Q${W/2} 20 ${W} 4" stroke="#f2dcae" stroke-width="2" fill="none"/>`;
+  for(let i=0;i<n;i++){const x=i*54-4,t=(x+22)/W,y=4+32*t*(1-t);let z='';for(let k=8;k>=0;k--)z+=`L${k*5.5} ${k%2?52:47}`;
+   s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0 0H44${z}Z" fill="${C[i%6]}"/><circle cx="22" cy="24" r="6" fill="#3a0818"/><path d="M8 8l3 4-3 4-3-4zM36 8l3 4-3 4-3-4z" fill="#3a0818"/></g>`}
+  svg.innerHTML=s};
+ const roP=new ResizeObserver(draw);roP.observe(svg)}
+
+/* datos */
+const S={guests:[],tpl:{}};let col=null;
+const norm=d=>({id:d.id,nombre:String(d.nombre||'').slice(0,40),tel:String(d.tel||'').replace(/\D/g,''),tipo:TIPO[d.tipo]?d.tipo:'familia',adultos:Math.max(0,Math.min(30,+d.adultos||0)),ninos:Math.max(0,Math.min(30,+d.ninos||0)),estado:['va','no'].includes(d.estado)?d.estado:'pendiente',pago:!!d.pago,env:Array.isArray(d.env)?d.env.filter(x=>APLICA[x]):[],creado:+d.creado||0});
+const body=g=>{const{id,...b}=g;return b};
+const KEY='posada-mensajes-v1';
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S.guests=(d.guests||[]).map(norm);S.tpl=d.tpl||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({guests:S.guests,tpl:S.tpl}))}catch(e){}}
+const colas={};
+function serie(id,fn){colas[id]=(colas[id]||Promise.resolve()).then(fn).catch(e=>toast(e&&e.code==='quota_exceeded'?'Ya no cabe más en la lista':'No se pudo guardar; intenta de nuevo'));return colas[id]}
+function guardar(g){const i=S.guests.findIndex(x=>x.id===g.id);if(i<0)S.guests.push(g);else S.guests[i]=g;render();if(col)serie(g.id,()=>col.doc(g.id).set(body(g)));else saveLocal()}
+function borrar(id){S.guests=S.guests.filter(x=>x.id!==id);render();if(col)serie(id,()=>col.doc(id).delete());else saveLocal()}
+function guardarTpl(){render();if(col)serie('plantillas',()=>col.doc('plantillas').set({...S.tpl}));else saveLocal()}
+const nuevoId=()=>'g-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* mensajes */
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const linkDe=g=>LINK+(slug(g.nombre)?'#'+slug(g.nombre):'');
+const texto=(g,s)=>(S.tpl[s+'_'+g.tipo]||DEF[s][g.tipo]).split('{nombre}').join(g.nombre).split('{link}').join(linkDe(g)).split('{mapa}').join(MAPA);
+let suelta=false;try{suelta=window.top===window.self}catch(e){}
+const TGT=suelta?' target="_blank" rel="noopener"':'';
+const telWa=t=>t.length===10?'52'+t:t;
+const waDe=(g,s)=>`https://wa.me/${g.tel?telWa(g.tel):''}?text=${encodeURIComponent(texto(g,s))}`;
+const telFmt=t=>t.length===10?`${t.slice(0,3)} ${t.slice(3,6)} ${t.slice(6)}`:t||'Sin número';
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
+
+/* etapa actual */
+const hoyD=new Date();hoyD.setHours(23,59,59);
+const idxHoy=Math.max(0,STG.reduce((a,s,i)=>s.f<=hoyD?i:a,-1));
+let sel=STG[idxHoy].id;
+const pend=s=>S.guests.filter(g=>APLICA[s](g)&&!g.env.includes(s));
+const hechos=s=>S.guests.filter(g=>g.env.includes(s));
+
+function render(){
+  const G=S.guests,va=G.filter(g=>g.estado==='va'),pagaron=G.filter(g=>g.pago);
+  const adV=va.reduce((a,g)=>a+g.adultos,0),niV=va.reduce((a,g)=>a+g.ninos,0),rec=pagaron.reduce((a,g)=>a+g.adultos*500,0),esp=va.reduce((a,g)=>a+g.adultos*500,0);
+  $('#stats').innerHTML=[[G.length,pl(G.length,'invitado','invitados')],[va.length,'confirmaron'],[`${adV} + ${niV}`,'adultos + niños que van'],[money(rec),`recaudado de ${money(esp)} esperado`]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#ruta').innerHTML=STG.map((s,i)=>{const n=pend(s.id).length,cls=i<idxHoy?'pasado':i===idxHoy?'hoy':'';
+    const est=i===idxHoy?(n?`Toca hoy · ${n} por enviar`:'Toca hoy · todo enviado'):i<idxHoy?(n?`${n} sin enviar`:'Listo'):(n?`${n} por enviar`:'Nadie todavía');
+    return `<button class="stop ${cls}" data-s="${s.id}" aria-pressed="${s.id===sel}"><i></i><span class="c"><small>${s.cuando}</small><b>${s.t}</b><span>${est}</span></span></button>`}).join('');
+  const st=STG.find(s=>s.id===sel),P=pend(sel),H=hechos(sel);
+  $('#colaT').textContent=st.t;$('#colaQ').textContent=`${st.cuando} · ${st.quien}`;
+  $('#cola').innerHTML=P.length?P.map(g=>`<div class="item"><div class="who"><b>${esc(g.nombre)}</b><span class="tag t-${g.tipo}">${TIPO[g.tipo]}</span><span>${esc(telFmt(g.tel))}</span></div>
+    <div class="acts"><button class="btn sm" data-cp="${g.id}">Copiar</button><a class="btn wa sm" data-env="${g.id}" href="${esc(waDe(g,sel))}"${TGT}>${WAI}Enviar</a></div>
+    <p class="bub" title="Toca para ver completo">${esc(texto(g,sel))}</p></div>`).join('')
+    :`<p class="vacio">${G.length?'No falta nadie para este mensaje.':'Agrega invitados y aquí aparecerán sus mensajes listos para enviar.'}</p>`;
+  $('#hechosD').hidden=!H.length;$('#hechosS').textContent=`Ya enviados (${H.length})`;
+  $('#hechos').innerHTML=H.map(g=>`<li><span>${esc(g.nombre)}</span><span class="acts"><a class="btn sm" href="${esc(waDe(g,sel))}"${TGT}>Reenviar</a><button class="btn sm" data-undo="${g.id}">Quitar marca</button></span></li>`).join('');
+  $('#tbV').hidden=!!G.length;
+  $('#tb').innerHTML=G.map(g=>`<tr data-id="${g.id}"><td data-l="Invitado"><b>${esc(g.nombre)}</b> <span class="tag t-${g.tipo}">${TIPO[g.tipo]}</span></td>
+    <td data-l="WhatsApp"><input class="ph" data-f="tel" type="tel" inputmode="numeric" value="${esc(g.tel)}" aria-label="WhatsApp de ${esc(g.nombre)}" style="width:9.5em"></td>
+    <td data-l="Adultos"><input type="number" min="0" max="30" data-f="adultos" value="${g.adultos}" aria-label="Adultos"></td>
+    <td data-l="Niños"><input type="number" min="0" max="30" data-f="ninos" value="${g.ninos}" aria-label="Niños"></td>
+    <td data-l="¿Va?"><select data-f="estado" aria-label="¿Va ${esc(g.nombre)}?"><option value="pendiente"${g.estado==='pendiente'?' selected':''}>Sin respuesta</option><option value="va"${g.estado==='va'?' selected':''}>Sí va</option><option value="no"${g.estado==='no'?' selected':''}>No va</option></select></td>
+    <td data-l="Cooperación"><label class="chk"><input type="checkbox" data-f="pago"${g.pago?' checked':''}>Pagó ${money(g.adultos*500)}</label></td>
+    <td data-l="Mensajes"><span class="prog">${g.env.length} de 5</span></td>
+    <td data-l=""><button class="btn sm del" data-del="${g.id}">Borrar</button></td></tr>`).join('');
+}
+
+/* eventos */
+$('#ruta').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b){sel=b.dataset.s;render()}});
+$('#cola').addEventListener('click',e=>{
+  const a=e.target.closest('[data-env]'),c=e.target.closest('[data-cp]'),bub=e.target.closest('.bub');
+  if(bub)bub.classList.toggle('open');
+  if(a){const g=S.guests.find(x=>x.id===a.dataset.env);if(g&&!g.env.includes(sel)){const s=sel;setTimeout(()=>{guardar({...g,env:[...g.env,s]});toast(`Marcado como enviado: ${g.nombre}`)},400)}}
+  if(c){const g=S.guests.find(x=>x.id===c.dataset.cp);if(g)navigator.clipboard.writeText(texto(g,sel)).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar'))}});
+$('#hechos').addEventListener('click',e=>{const u=e.target.closest('[data-undo]');if(u){const g=S.guests.find(x=>x.id===u.dataset.undo);if(g)guardar({...g,env:g.env.filter(x=>x!==sel)})}});
+$('#tb').addEventListener('change',e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!tr||!f)return;const g=S.guests.find(x=>x.id===tr.dataset.id);if(!g)return;
+  const v=f==='pago'?e.target.checked:f==='estado'?e.target.value:f==='tel'?e.target.value.replace(/\D/g,''):Math.max(0,Math.min(30,+e.target.value||0));guardar(norm({...g,[f]:v}))});
+$('#tb').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;
+  if(d.classList.contains('sure'))borrar(d.dataset.del);else{d.classList.add('sure');d.textContent='¿Seguro?';setTimeout(()=>{if(d.isConnected){d.classList.remove('sure');d.textContent='Borrar'}},3000)}});
+$('#alta').addEventListener('submit',e=>{e.preventDefault();const nombre=$('#fNom').value.trim();if(!nombre)return;
+  guardar(norm({id:nuevoId(),nombre,tel:$('#fTel').value,tipo:$('#fTipo').value,adultos:$('#fA').value,ninos:$('#fN').value,estado:'pendiente',pago:false,env:[],creado:Date.now()}));
+  toast(`${nombre} agregado`);$('#fNom').value='';$('#fTel').value='';$('#fNom').focus()});
+$('#pegaB').addEventListener('click',()=>{const L=$('#pega').value.split('\n').map(l=>l.split(/[,;\t]/).map(x=>x.trim())).filter(p=>p[0]);let n=0;
+  for(const p of L){const t=(p[2]||'').toLowerCase(),tipo=/trab|ofi|form/.test(t)?'trabajo':/amig|cuat/.test(t)?'amigos':'familia';
+    guardar(norm({id:nuevoId()+n,nombre:p[0],tel:p[1]||'',tipo,adultos:2,ninos:0,estado:'pendiente',pago:false,env:[],creado:Date.now()+n}));n++}
+  if(n){$('#pega').value='';toast(`${n} ${pl(n,'invitado agregado','invitados agregados')}`)}});
+
+/* editor de mensajes */
+$('#eS').innerHTML=STG.map(s=>`<option value="${s.id}">${s.t}</option>`).join('');
+const eKey=()=>$('#eS').value+'_'+$('#eT').value;
+const eCargar=()=>{$('#eX').value=S.tpl[eKey()]||DEF[$('#eS').value][$('#eT').value]};
+$('#eS').addEventListener('change',eCargar);$('#eT').addEventListener('change',eCargar);
+$('#eG').addEventListener('click',()=>{const v=$('#eX').value.trim();if(!v)return;S.tpl={...S.tpl,[eKey()]:v};guardarTpl();toast('Mensaje guardado')});
+$('#eR').addEventListener('click',()=>{const t={...S.tpl};delete t[eKey()];S.tpl=t;eCargar();guardarTpl();toast('Mensaje original de vuelta')});
+eCargar();
+
+/* arranque: cuenta de Claude o este navegador */
+const estado=t=>{$('#estado').textContent=t};
+loadLocal();render();estado('Se guarda solo en este navegador.');
+(async()=>{
+  let db=null,user=null,uid=null;
+  try{if(window.claude&&window.claude.use)[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')])}catch(e){}
+  try{uid=user?await user.id():null}catch(e){}
+  if(!db||!uid)return;
+  col=db.collection('data/users/'+uid);estado('Cargando tu lista…');
+  const tm=setTimeout(()=>estado('Tu lista no se pudo cargar todavía; revisa tu conexión.'),10000);
+  col.onSnapshot(snap=>{
+    S.guests=snap.docs.filter(d=>d.id.startsWith('g-')&&d.exists).map(d=>norm({id:d.id,...d.data()})).sort((a,b)=>a.creado-b.creado);
+    const t=snap.docs.find(d=>d.id==='plantillas');S.tpl=t&&t.exists?{...t.data()}:{};
+    if(!snap.metadata.fromCache){clearTimeout(tm);estado('Se guarda en tu cuenta de Claude; solo tú ves esta lista.')}
+    if(document.activeElement!==$('#eX'))eCargar();render()},
+  e=>{clearTimeout(tm);col=null;estado('No se pudo leer tu lista en línea; por ahora se guarda en este navegador.');loadLocal();render()});
+})();
+}
+</script>
+</body>
+</html>

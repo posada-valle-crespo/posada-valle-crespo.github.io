@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posada Navideña</title>
+<meta name="description" content="Estás invitado a nuestra posada. Av. Efraín Aguilar #386, Col. Campestre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, noisy Mexican posada, festive but neat
+   IDEA a posada night: papel picado overhead, a gift to open, esferas hanging from the garland, boletos de entrada
+   PICTURE three esferas swinging from the papel picado; they chime and throw confetti when touched
+   COLOUR deep wine night, crimson band, gold for money, papel picado in rosa mexicano, turquesa, naranja, verde
+   TYPE Shrikhand (hand-painted rótulo) + Figtree
+   LAYOUT laptop: esferas left, greeting + boletos right; phone: greeting, esferas, boletos, buttons */
+:root{color-scheme:dark;--bg:#2b0611;--wine:#4a0a1c;--red:#a3122b;--gold:#ffc53d;--pink:#ff3d8e;--ink:#fff4ea;--soft:#f4ccd1;--paper:#fff6ec;--pink2:#3a0716}
+*{box-sizing:border-box;min-width:0}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.defs{position:absolute;width:0;height:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.picado{position:absolute;top:0;left:0;width:100%;height:96px;z-index:3;pointer-events:none;overflow:visible}
+.fl{transform-box:fill-box;transform-origin:50% 0;animation:fl 3.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:12px;height:12px;scale:var(--s);background:#ffe6a0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.pin{all:unset;position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pin svg{width:100%;height:100%;overflow:visible;display:block}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:24px}
+.orn,.hit{transform-box:view-box}
+.orn{animation:sw 3.4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.box,.lid{transform-box:fill-box;transform-origin:50% 100%}
+.glow{opacity:0;transform-box:fill-box;transform-origin:center}
+/* intro */
+.intro{position:fixed;inset:0;z-index:40;background:radial-gradient(110% 80% at 50% 38%,#7c1028,#2b0611 62%,#15020a);transition:opacity .6s,visibility .6s}
+.intro.gone{opacity:0;visibility:hidden}
+.ii{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.pa{position:relative;width:min(100%,520px);justify-self:center}
+.ib{text-align:center;padding:8px 16px max(18px,env(safe-area-inset-bottom))}
+.ib h2{font-size:clamp(30px,6vw,48px);color:var(--gold)}
+.ib p{margin-top:8px;color:var(--soft)}
+.dots{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#ffffff2e;transition:background .2s,transform .2s}
+.dots i.on{background:var(--gold);transform:scale(1.15)}
+.skip{all:unset;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:3px;padding:12px;font-size:15px}
+.skip:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 28% 38%,#7c1028 0%,#4a0a1c 48%,#22040d 100%);overflow:hidden}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"p t" "p d";column-gap:clamp(20px,4vw,64px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,5vw,72px)}
+.ht{grid-area:t;padding-top:128px}
+.hp{grid-area:p;position:relative;min-height:600px}
+.hd{grid-area:d}
+.hola{font-size:21px;font-weight:800;color:var(--gold);margin-bottom:8px}
+h1{font-size:clamp(42px,5.6vw,72px)}
+.lead{font-size:18px;color:var(--soft);max-width:32em;margin:16px 0 24px}
+.nb{position:absolute;bottom:-18px;pointer-events:none}
+.nb.a{left:-34px;width:170px}
+.nb.b{right:-6px;width:110px;bottom:-24px}
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tk:first-child{grid-column:1/-1}
+@media(min-width:1100px){.tix{grid-template-columns:1.3fr 1fr 1fr}.tk:first-child{grid-column:auto}}
+.tk{background:var(--paper);color:var(--pink2);padding:14px 20px 16px;border-radius:8px;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat}
+.tk small{display:block;font-size:13px;font-weight:800;color:#b3132f;border-bottom:2px dashed #ecc0b4;padding-bottom:6px;margin-bottom:8px}
+.tk b{display:block;font-size:18px;line-height:1.25}
+.tk span{display:block;font-size:15px;margin-top:2px;color:#6b2433}
+.tkl{display:block;text-decoration:none;cursor:pointer}
+.tk em{display:block;font-style:normal;font-size:14px;font-weight:800;color:#b3132f;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.step button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:var(--pink2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff59}
+.btn.light{background:#ffffff1f;color:var(--ink)}
+.btn.wa{background:#1fa855;color:#fff;width:100%;margin-top:12px}
+.btn svg{width:20px;height:20px;flex:none}
+.cd{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cd div{background:#ffffff14;border-radius:12px;padding:8px 14px;text-align:center;min-width:70px}
+.cd b{display:block;font:30px/1.1 Shrikhand,serif;color:var(--gold)}
+.cd span{font-size:13px;color:var(--soft)}
+/* cooperación */
+.coop{background:var(--red)}
+.coop .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+h2{font-size:clamp(36px,4.4vw,52px)}
+.coop .intro-t p{margin-top:12px;font-size:18px;max-width:30em}
+.panel{background:#7a0c20;border-radius:20px;padding:6px 22px 22px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff26}
+.row b{display:block;font-size:19px}
+.row span{font-size:15px;color:var(--soft)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff24;color:var(--ink);font:700 22px/1 Figtree,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:2ch;text-align:center;font:28px/1 Shrikhand,serif}
+.total{padding-top:16px}
+.total small{font-size:15px;color:var(--soft)}
+.total .big{display:block;font-size:clamp(56px,8vw,88px);color:var(--gold);white-space:nowrap;margin:4px 0}
+.total p{font-size:15px;color:var(--soft)}
+.card{position:relative;aspect-ratio:1.586;max-width:440px;border-radius:20px;padding:clamp(16px,4vw,26px);display:flex;flex-direction:column;justify-content:space-between;color:var(--pink2);background:radial-gradient(circle at 85% 15%,#fff3 0 18%,#0000 19%),linear-gradient(135deg,#ffe08a,#ffbb33 48%,#ee8f1c);box-shadow:0 24px 40px -24px #000c,inset 0 1px 0 #fffa;overflow:hidden}
+.card small{font-size:14px;font-weight:800}
+.card .num{font-size:clamp(19px,5.2vw,28px);font-weight:800;letter-spacing:.05em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .tit{font-size:clamp(13px,3.4vw,16px);font-weight:800;letter-spacing:.06em}
+.chip{width:46px;height:36px}
+.pay .acts{margin:16px 0 28px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;min-height:50px;font:16px Figtree,sans-serif;padding:0 16px;border-radius:14px;border:2px solid #ffffff4d;background:#00000029;color:var(--ink)}
+input::placeholder{color:#f4ccd1aa}
+input:focus{outline:none;border-color:var(--gold)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+/* fin */
+.fin{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 50% 100%,#7c1028,#2b0611 70%);padding-top:140px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,32px)}
+.fin .big{font-size:clamp(54px,11vw,132px);color:var(--gold);text-align:center}
+.cierre{text-align:center}
+.firma{font:clamp(20px,3vw,30px)/1.2 Shrikhand,Georgia,serif;color:var(--ink);margin-top:10px}
+.fam{color:var(--ink);font-weight:800}
+.ib .de{margin-top:2px;color:var(--ink);font-weight:700;font-size:18px}
+.fin .nb{position:static;width:clamp(70px,14vw,160px);flex:none}
+.music{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:30;background:#1c030ae6;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40;padding:0 18px}
+.music[aria-pressed=true]{background:var(--gold);color:var(--pink2)}
+.toast{position:fixed;left:50%;bottom:84px;translate:-50% 12px;z-index:60;background:var(--paper);color:var(--pink2);font-weight:700;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:760px){
+.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "d"}
+.ht{padding-top:112px}
+.hp{min-height:360px;margin-block:8px;overflow:hidden}
+.nb.a{width:120px;left:-20px}
+.nb.b{width:84px}
+.coop .in{grid-template-columns:minmax(0,1fr)}
+}
+/* animaciones */
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.tk.rv{transform:translateY(30px) rotate(-4deg) scale(.94)}
+.rv.vis{opacity:1;transform:none}
+.tk{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.tk.vis:hover{transform:translateY(-4px) rotate(-1deg)}
+.hp .nb{animation:mece 6s ease-in-out infinite;transform-origin:50% 100%}
+.hp .nb.b{animation-duration:7.5s;animation-direction:reverse}
+@keyframes mece{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.04)}}
+.fin .nb{animation:gira 18s linear infinite}
+.fin .nb+.cierre+.nb{animation-direction:reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#0000 35%,#fff7 50%,#0000 65%);transform:translateX(-130%);animation:brillo 4.5s ease-in-out infinite}
+@keyframes brillo{55%,100%{transform:translateX(130%)}}
+.btn.wa{animation:pulso 2.4s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #1fa855aa}70%,100%{box-shadow:0 0 0 16px #1fa85500}}
+.btn.gold svg,.music[aria-pressed=true] svg{animation:brinca 1.8s ease-in-out infinite}
+@keyframes brinca{0%,55%,100%{transform:none}25%{transform:translateY(-5px)}}
+.total .big{transform-origin:0 70%}
+.cd div:last-child b{animation:tic .5s ease-out}
+@keyframes tic{from{transform:translateY(-10px);opacity:.2}}
+.fin .big{animation:baila 3.2s ease-in-out infinite}
+@keyframes baila{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) scale(1.05)}}
+.box{animation:llama 2.6s ease-in-out infinite}
+@keyframes llama{0%,64%,100%{transform:rotate(0)}72%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}}
+.dots i:not(.on){animation:late 1.6s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes late{50%{background:#ffffff59;transform:scale(1.1)}}
+.ib h2,.ib .de{animation:sube .8s cubic-bezier(.2,.7,.3,1) both}
+.ib .de{animation-delay:.15s}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.fl,.orn,.stars i,.nb,.card::after,.btn.wa,.btn svg,.cd b,.fin .big,.box,.dots i,.ib h2,.ib .de{animation:none!important}.rv,.tk.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
+  <svg class="picado" data-hole="#3c0819" aria-hidden="true"></svg>
+  <div class="ii">
+    <div class="pa"><div class="stars"></div><button class="pin" id="pinI" aria-label="Abrir el regalo"></button></div>
+    <div class="ib">
+      <h2 id="introT">Tienes una invitación</h2>
+      <p class="de">de la familia Valle Crespo</p>
+      <p>Toca el regalo tres veces para abrirlo</p>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="skip" id="skip">Abrir directo</button>
+    </div>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <svg class="picado" data-hole="#33071a" aria-hidden="true"></svg>
+  <div class="hg">
+    <div class="ht">
+      <p class="hola" id="hola">¡Hola!</p>
+      <h1>¡Acompáñanos a nuestra Posada!</h1>
+    </div>
+    <div class="hp">
+      <div class="stars"></div>
+      <button class="pin" id="pinH" aria-label="Tocar las esferas navideñas"></button>
+      <svg class="nb a" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
+      <svg class="nb b" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
+    </div>
+    <div class="hd">
+      <p class="lead"><b class="fam">La familia Valle Crespo te invita</b> a celebrar con nosotros esta Navidad. Los niños son nuestros invitados especiales.</p>
+      <div class="tix">
+        <a class="tk tkl ext" id="donde"><small>Dónde</small><b>Av. Efraín Aguilar #386</b><span>Col. Campestre, Chetumal</span><em>Toca para ver el mapa ›</em></a>
+        <div class="tk"><small>Cooperación</small><b>Adultos $500</b><span>Niños sin costo</span></div>
+        <div class="tk"><small>Cuándo</small><b id="cuando">Sábado 12 de diciembre</b><span id="cuando2">8:00 p.m. en punto</span></div>
+      </div>
+      <div class="acts" id="acts">
+        <a class="btn gold ext" id="mapa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Cómo llegar</a>
+        <button class="btn ghost" id="irCoop">Calcular mi cooperación</button>
+      </div>
+      <div class="cd" id="cd" hidden></div>
+    </div>
+  </div>
+</header>
+
+<section class="band coop" id="coop">
+  <div class="in">
+    <div class="intro-t">
+      <h2>Tu cooperación</h2>
+      <p>Cada adulto aporta $500. Los niños no pagan: son nuestros invitados especiales. Calcula lo de tu familia, deposita y avísanos.</p>
+      <div class="panel">
+        <div class="row"><div><b>Adultos</b><span>$500 cada uno</span></div>
+          <div class="step"><button data-k="A" data-d="-1" aria-label="Quitar un adulto">−</button><output id="nA">2</output><button data-k="A" data-d="1" aria-label="Agregar un adulto">+</button></div></div>
+        <div class="row"><div><b>Niños</b><span>Sin costo</span></div>
+          <div class="step"><button data-k="K" data-d="-1" aria-label="Quitar un niño">−</button><output id="nK">1</output><button data-k="K" data-d="1" aria-label="Agregar un niño">+</button></div></div>
+        <div class="total" aria-live="polite"><small>Total a depositar</small><span class="big" id="tot">$1,000</span><p id="desg">2 adultos × $500 · 1 niño sin costo</p></div>
+      </div>
+    </div>
+    <div class="pay">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><small>Depósitos y transferencias</small>
+          <svg class="chip" viewBox="0 0 46 36" aria-hidden="true"><rect x="1" y="1" width="44" height="34" rx="7" fill="#e9c77a" stroke="#a7792a"/><path d="M1 12h14v12H1M45 12H31v12h14M15 1v34M31 1v34M15 18h16" stroke="#a7792a" fill="none"/></svg></div>
+        <div class="num" id="num">4152 3142 6589 6400</div>
+        <div class="tit">LUZ MARIA CRESPO FITCH</div>
+      </div>
+      <div class="acts">
+        <button class="btn light" id="cpNum">Copiar número</button>
+        <button class="btn light" id="cpTot">Copiar total</button>
+      </div>
+      <label for="nombre">¿Quién confirma?</label>
+      <input id="nombre" type="text" placeholder="Ej. Familia Pérez" autocomplete="name">
+      <a class="btn wa ext" id="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Avisar por WhatsApp</a>
+      <p class="note">Se abre el chat de la familia Valle Crespo (<span class="nw">983 839 0918</span>) con tu mensaje listo; solo adjunta la captura de tu transferencia.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band fin">
+  <svg class="picado" data-hole="#2b0611" aria-hidden="true"></svg>
+  <svg class="nb" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
+  <div class="cierre"><p class="big">¡No faltes!</p><p class="firma">Familia Valle Crespo</p></div>
+  <svg class="nb" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
+</footer>
+
+<button class="btn music" id="music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h8V3H9Z"/></svg><span>Música</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Datos de la posada: cambia aquí la fecha cuando la tengas, p. ej. '2026-12-19 19:00' */
+const CFG={
+  fecha:'2026-12-12 20:00',
+  mapa:'Av Efraín Aguilar 386, Campestre, 77030 Chetumal, Q.R.',
+  adulto:500,
+  tarjeta:'4152314265896400',
+  titular:'Luz María Crespo Fitch',
+  whats:'529838390918'
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const money=n=>'$'+n.toLocaleString('es-MX');
+const pl=(n,a,b)=>n===1?a:b;
+
+/* nombre del invitado: link#Familia-Perez o ?para=Familia Pérez */
+let quien='';
+try{quien=decodeURIComponent(location.hash.slice(1))}catch(e){}
+if(!quien){try{quien=new URLSearchParams(location.search).get('para')||''}catch(e){}}
+quien=quien.replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40).replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+if(quien){$('#hola').textContent=`¡Hola, ${quien}!`;$('#introT').textContent=`${quien}, tienes una invitación`;$('#nombre').value=quien}
+
+/* dibujos compartidos: nochebuena y calado del papel picado */
+let lv='',br='',br2='',ce='',cut='';
+for(let i=0;i<5;i++)lv+=`<use href="#nbg" transform="rotate(${i*72+36})"/>`;
+for(let i=0;i<7;i++)br+=`<use href="#nbr" transform="rotate(${(i*360/7).toFixed(1)})" fill="#d4142f"/>`;
+for(let i=0;i<6;i++)br2+=`<use href="#nbr" transform="rotate(${i*60+26}) scale(.64)" fill="#f42d47"/>`;
+for(let i=0;i<7;i++){const a=i*2*Math.PI/7;ce+=`<circle cx="${(Math.cos(a)*6).toFixed(1)}" cy="${(Math.sin(a)*6).toFixed(1)}" r="3.2" fill="#ffd23f"/>`}
+for(let x=9;x<=49;x+=8)cut+=`<path d="M${x} 6l3 4-3 4-3-4z"/>`;
+for(let k=0;k<6;k++)cut+=`<ellipse cx="29" cy="22.5" rx="3" ry="6.5" transform="rotate(${k*60} 29 34)"/>`;
+for(let x=8;x<=50;x+=7)cut+=`<path d="M${x} 50l3 6h-6z"/>`;
+cut+='<circle cx="29" cy="34" r="4.5"/><circle cx="9" cy="34" r="2.6"/><circle cx="49" cy="34" r="2.6"/>';
+$('#defs').innerHTML=`<path id="nbg" d="M0 0C14-16 12-40 0-58C-12-40-14-16 0 0Z" fill="#127046"/>
+<g id="nbr"><path d="M0 0C11-17 10-38 0-54C-10-38-11-17 0 0Z"/><path d="M0-6V-46" stroke="#0005" stroke-width="1.4" fill="none"/></g>
+<symbol id="nb" viewBox="-60 -60 120 120">${lv}${br}${br2}<circle r="5" fill="#5fae3b"/>${ce}</symbol>
+<g id="cutg">${cut}</g>`;
+
+/* papel picado */
+const FC=['#ff3d8e','#ffc53d','#22b8c6','#ff7a1f','#1ba36d','#b55cff'];
+let zz='';for(let k=10;k>=0;k--)zz+=`L${(k*5.8).toFixed(1)} ${k%2?69:62}`;
+$$('.picado').forEach(svg=>{
+  const hole=svg.dataset.hole;
+  const draw=()=>{
+    const W=svg.getBoundingClientRect().width||400,fw=58,gp=10,n=Math.ceil(W/(fw+gp))+1,off=(W-(n*(fw+gp)-gp))/2;
+    let s=`<path d="M-10 6Q${W/2} 30 ${W+10} 6" stroke="#f2dcae" stroke-width="2" fill="none"/>`;
+    for(let i=0;i<n;i++){const x=off+i*(fw+gp),t=(x+fw/2+10)/(W+20),y=6+48*t*(1-t);
+      s+=`<g transform="translate(${x.toFixed(1)} ${(y-1).toFixed(1)})"><g class="fl" style="animation-delay:${(-(i*.7)%3.6).toFixed(2)}s"><path d="M0 0H58${zz}Z" fill="${FC[i%FC.length]}"/><use href="#cutg" style="fill:${hole}"/></g></g>`}
+    svg.innerHTML=s};
+  const roP=new ResizeObserver(draw);roP.observe(svg)});
+
+/* estrellitas */
+$$('.stars').forEach(el=>{let s='';for(let i=0;i<18;i++)s+=`<i style="left:${(rnd()*96).toFixed(1)}%;top:${(18+rnd()*70).toFixed(1)}%;--s:${(.5+rnd()*.9).toFixed(2)};animation-delay:-${(rnd()*3).toFixed(1)}s"></i>`;el.innerHTML=s});
+
+/* regalo de la entrada */
+function regalo(){
+  let pat='';
+  for(let r=0;r<7;r++)for(let x=124+(r%2)*14;x<310;x+=28){const y=300+r*26;pat+=`<path d="M${x} ${y-6}l2 4.5 4.5 1.5-4.5 1.5-2 4.5-2-4.5-4.5-1.5 4.5-1.5z"/>`}
+  return `<svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
+<radialGradient id="glw"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<clipPath id="bxc"><rect x="112" y="280" width="196" height="186" rx="4"/></clipPath></defs>
+<ellipse cx="210" cy="474" rx="128" ry="13" fill="#000" opacity=".32"/>
+<circle class="glow" cx="210" cy="250" r="200" fill="url(#glw)"/>
+<g class="box"><g clip-path="url(#bxc)">
+<rect x="112" y="280" width="196" height="186" fill="#c8102e"/><g fill="#ff6b7d" opacity=".5">${pat}</g>
+<rect x="192" y="280" width="36" height="186" fill="#ffc53d"/>
+<rect x="210" y="280" width="98" height="186" fill="#000" opacity=".16"/>
+<rect x="112" y="280" width="196" height="16" fill="#000" opacity=".22"/></g>
+<g class="lid">
+<path d="M210 228C176 178 126 186 146 216C158 232 192 232 210 228Z" fill="#ffc53d"/>
+<path d="M210 228C244 178 294 186 274 216C262 232 228 232 210 228Z" fill="#f0a81c"/>
+<path d="M204 226C188 202 164 196 158 206M216 226C232 202 256 196 262 206" stroke="#d48f0e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="96" y="226" width="228" height="58" rx="5" fill="#e3193b"/>
+<rect x="190" y="226" width="40" height="58" fill="#ffc53d"/>
+<path d="M210 226H319a5 5 0 0 1 5 5V279a5 5 0 0 1-5 5H210Z" fill="#000" opacity=".13"/>
+<rect x="96" y="226" width="228" height="7" rx="3.5" fill="#fff" opacity=".28"/>
+<rect x="196" y="210" width="28" height="24" rx="9" fill="#ffb21f"/></g></g></svg>`}
+
+/* esferas colgando del papel picado */
+const ESF=[{x:110,l:190,r:56,c:'#d4142f',k:'banda',f:1046.5,d:3.2},{x:236,l:290,r:82,c:'#ffc53d',k:'zig',f:784,d:3.9},{x:356,l:160,r:48,c:'#22b8c6',k:'puntos',f:1318.5,d:2.8}];
+function esferas(){
+  let df='<radialGradient id="osh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>',g='';
+  ESF.forEach((o,i)=>{const x=o.x,r=o.r,cy=o.l+r+14,top=cy-r,hx=(x-r*.4).toFixed(1),hy=(cy-r*.42).toFixed(1);let p='';
+    df+=`<clipPath id="oc${i}"><circle cx="${x}" cy="${cy}" r="${r}"/></clipPath>`;
+    if(o.k==='banda'){for(const k of[-.34,.34]){const y=cy+k*r;p+=`<path d="M${x-r} ${(y-r*.1).toFixed(1)}Q${x} ${(y+r*.22).toFixed(1)} ${x+r} ${(y-r*.1).toFixed(1)}" stroke="#ffc53d" stroke-width="${(r*.16).toFixed(1)}" fill="none"/>`}
+      for(let j=-2;j<=2;j++)p+=`<circle cx="${(x+j*r*.36).toFixed(1)}" cy="${(cy+r*.03).toFixed(1)}" r="${(r*.075).toFixed(1)}" fill="#fff6ec"/>`}
+    else if(o.k==='zig'){let d=`M${x-r} ${cy}`;for(let j=0;j<=10;j++)d+=`L${(x-r+j*r*.2).toFixed(1)} ${(cy+(j%2?-1:1)*r*.15).toFixed(1)}`;
+      p+=`<path d="${d}" stroke="#d4142f" stroke-width="${(r*.1).toFixed(1)}" fill="none" stroke-linejoin="round"/>`;
+      for(const k of[-.48,.48])p+=`<path d="M${x-r} ${(cy+k*r).toFixed(1)}Q${x} ${(cy+k*r+r*.18).toFixed(1)} ${x+r} ${(cy+k*r).toFixed(1)}" stroke="#ff3d8e" stroke-width="${(r*.06).toFixed(1)}" fill="none"/>`;
+      for(let j=-2;j<=2;j++)p+=`<circle cx="${(x+j*r*.3).toFixed(1)}" cy="${(cy+r*.72).toFixed(1)}" r="${(r*.05).toFixed(1)}" fill="#d4142f"/>`}
+    else for(let j=0;j<16;j++)p+=`<circle cx="${(x+(rnd()-.5)*2*r).toFixed(1)}" cy="${(cy+(rnd()-.5)*2*r).toFixed(1)}" r="${(2+rnd()*4).toFixed(1)}" fill="#fff" opacity=".85"/>`;
+    g+=`<g class="orn" data-i="${i}" style="transform-origin:${x}px 0;animation-duration:${o.d}s;animation-delay:-${i*1.1}s"><g class="hit" style="transform-origin:${x}px 0">
+<path d="M${x} -60V${top-14}" stroke="#e7cf9c" stroke-width="2.5"/><circle cx="${x}" cy="${top-17}" r="6" stroke="#d9c08a" stroke-width="2.5" fill="none"/>
+<rect x="${(x-r*.24).toFixed(1)}" y="${top-12}" width="${(r*.48).toFixed(1)}" height="16" rx="3" fill="#dcc48e"/><rect x="${x}" y="${top-12}" width="${(r*.24).toFixed(1)}" height="16" fill="#000" opacity=".16"/>
+<circle class="ob" cx="${x}" cy="${cy}" r="${r}" fill="${o.c}"/><g clip-path="url(#oc${i})">${p}</g><circle cx="${x}" cy="${cy}" r="${r}" fill="url(#osh)"/>
+<ellipse cx="${hx}" cy="${hy}" rx="${(r*.17).toFixed(1)}" ry="${(r*.1).toFixed(1)}" transform="rotate(-35 ${hx} ${hy})" fill="#fff" opacity=".6"/></g></g>`});
+  return `<svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${df}</defs>${g}</svg>`}
+$('#pinI').innerHTML=regalo();
+$('#pinH').innerHTML=esferas();
+
+/* confeti y estrellas */
+const cv=$('#fx'),g2=cv.getContext('2d');let P=[],raf=0,dpr=1,last=0;
+const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
+fit();addEventListener('resize',fit);
+const CONF=['#ff3d8e','#ffc53d','#22b8c6','#1ba36d','#b55cff','#ff7a1f','#fff6ec'];
+function pieza(p){const c=g2;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(p.s,p.s);c.fillStyle=p.col;
+  if(p.t==='r'){const h=6*Math.abs(Math.cos(p.r*2.3))+1;c.fillRect(-5,-h/2,10,h)}
+  else if(p.t==='s'){c.fillStyle='#ffd34d';c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,R=i%2?3.2:8;c.lineTo(Math.cos(a)*R,Math.sin(a)*R)}c.closePath();c.fill()}
+  else{c.beginPath();c.arc(0,0,3.5,0,7);c.fill()}
+  c.restore()}
+function tick(now){const k=Math.min((now-last)/16.7,3);last=now;const W=innerWidth,H=innerHeight;g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);
+  P=P.filter(p=>p.y<H+40);
+  for(const p of P){p.vy=Math.min(p.vy+.26*k,p.t==='r'?3.4:7);p.vx*=.985;p.x+=(p.vx+(p.t==='r'?Math.sin(p.y/30+p.s*9)*.8:0))*k;p.y+=p.vy*k;p.r+=p.vr*k;pieza(p)}
+  raf=P.length?requestAnimationFrame(tick):0}
+function burst(x,y,n,small){for(let i=0;i<n;i++){const a=-Math.PI/2+(rnd()-.5)*Math.PI*1.7,sp=(small?3:5)+rnd()*(small?4:10),t=small?'sc'[i%2]:'rrrsc'[Math.floor(rnd()*5)];
+  P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:rnd()*6,vr:(rnd()-.5)*.3,t,col:CONF[i%7],s:.8+rnd()*.6})}
+  if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+
+/* sonido: golpe, campanitas y cajita musical */
+let AC=null,mus=null,musT=0;
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,t,d,v,out){const c=AC,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),h=c.createGain();
+  o.type='sine';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;h.gain.value=.18;o2.connect(h);h.connect(g);o.connect(g);g.connect(out||c.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function golpe(fuerte){const c=ac();if(!c)return;try{const t=c.currentTime,b=c.createBuffer(1,c.sampleRate*.22|0,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),o=c.createOscillator(),og=c.createGain();
+  s.buffer=b;f.type='lowpass';f.frequency.value=fuerte?1800:800;g.gain.value=fuerte?.9:.55;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);
+  o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.15);og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.2)}catch(e){}}
+function campanita(f){const c=ac();if(!c)return;const t=c.currentTime;tone(f,t,1.6,.16);tone(f*2.01,t,.8,.05)}
+function campanas(){const c=ac();if(!c)return;[1318.5,1568,2093,2637,3136].forEach((f,i)=>tone(f,c.currentTime+.05+i*.07,1.2,.12))}
+const NF={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+const MEL='G4.3 A4.1 G4.2 E4.6 G4.3 A4.1 G4.2 E4.6 D5.4 D5.2 B4.6 C5.4 C5.2 G4.6 A4.4 A4.2 C5.3 B4.1 A4.2 G4.3 A4.1 G4.2 E4.6 A4.4 A4.2 C5.3 B4.1 A4.2 G4.3 A4.1 G4.2 E4.6 D5.4 D5.2 F5.3 D5.1 B4.2 C5.6 E5.6 C5.3 G4.1 E4.2 G4.3 F4.1 D4.2 C4.12'
+  .split(' ').map(x=>{const[n,e]=x.split('.');return[NF[n],+e]});
+function sonar(){const c=ac();if(!c)return false;mus=c.createGain();mus.gain.value=.55;mus.connect(c.destination);const out=mus;
+  const vuelta=()=>{if(mus!==out)return;let t=c.currentTime+.08;const E=.3;
+    for(const[f,e]of MEL){tone(f,t,Math.max(e*E*1.6,.8),.2,out);if(e>=6)tone(f/2,t,e*E*1.3,.08,out);t+=e*E}
+    musT=setTimeout(vuelta,(t-c.currentTime+1)*1000)};
+  vuelta();return true}
+function callar(){clearTimeout(musT);if(mus){const g=mus;g.gain.setTargetAtTime(0,AC.currentTime,.08);setTimeout(()=>g.disconnect(),600)}mus=null}
+const mb=$('#music');
+function musica(on){if(on&&!mus){if(!sonar())return}else if(!on)callar();mb.setAttribute('aria-pressed',on);mb.querySelector('span').textContent=on?'Pausar':'Música'}
+mb.addEventListener('click',()=>musica(!mus));
+const vibra=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+function mecer(b){if(RM)return;const d=rnd()<.5?-1:1;
+  b.querySelector('.hit').animate([{transform:'rotate(0)'},{transform:`rotate(${16*d}deg)`},{transform:`rotate(${-9*d}deg)`},{transform:`rotate(${4*d}deg)`},{transform:'rotate(0)'}],{duration:900,easing:'ease-out'})}
+
+/* entrada: abrir el regalo */
+const intro=$('#intro'),pI=$('#pinI');let toques=0,abierta=false;
+document.documentElement.classList.add('lock');
+function cerrar(){abierta=true;intro.classList.add('gone');setTimeout(()=>verHero(),250);document.documentElement.classList.remove('lock');setTimeout(()=>intro.remove(),700)}
+const tapa=()=>{const r=pI.querySelector('.lid').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.6]};
+function abrir(){abierta=true;const[x,y]=tapa();
+  if(!RM){pI.querySelector('.lid').animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate(-30px,-80px) rotate(-14deg)',opacity:1,offset:.35},{transform:'translate(-60px,-320px) rotate(-32deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+    pI.querySelector('.glow').animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)'}],{duration:700,easing:'ease-out',fill:'forwards'})}
+  else pI.querySelector('.lid').style.opacity=0;
+  campanas();burst(x,y,RM?30:140);vibra([40,40,90]);musica(true);setTimeout(cerrar,RM?400:1300)}
+pI.addEventListener('click',()=>{if(abierta)return;toques++;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i<toques));
+  if(toques>=3)return abrir();
+  golpe(false);vibra(25);const[x,y]=tapa();burst(x,y-10,4,true);
+  if(!RM){pI.querySelector('.box').animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}],{duration:450,easing:'ease-out'});
+    if(toques===2)pI.querySelector('.lid').animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-3deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'})}});
+$('#skip').addEventListener('click',cerrar);
+$('#pinH').addEventListener('click',e=>{const os=$$('#pinH .orn'),g=(e.target.closest&&e.target.closest('.orn'))||os[Math.floor(rnd()*os.length)];
+  campanita(ESF[+g.dataset.i].f);mecer(g);const r=g.querySelector('.ob').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16);vibra(15)});
+
+/* aparecer al hacer scroll */
+const heroRv=$$('.hola,h1,.lead,.tk,.hero .acts');
+const restoRv=$$('.coop h2,.coop .intro-t>p,.panel,.card,.pay>:not(.card),.cierre');
+[...heroRv,...restoRv].forEach(el=>el.classList.add('rv'));
+heroRv.forEach((el,i)=>el.style.setProperty('--d',(i*.12).toFixed(2)+'s'));
+$$('.pay>:not(.card)').forEach((el,i)=>el.style.setProperty('--d',(.1+i*.08).toFixed(2)+'s'));
+const verHero=()=>heroRv.forEach(el=>el.classList.add('vis'));
+let ioR=null;
+if('IntersectionObserver' in window){ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ioR.unobserve(e.target)}}),{threshold:.12});restoRv.forEach(el=>ioR.observe(el))}
+else restoRv.forEach(el=>el.classList.add('vis'));
+let finVisto=false;
+const ioF='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es[0].isIntersecting&&!finVisto&&!RM){finVisto=true;const r=$('.fin .big').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60)}},{threshold:.6}):null;
+if(ioF)ioF.observe($('.fin'));
+
+/* fecha, mapa y cuenta regresiva */
+$('#mapa').href=$('#donde').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.mapa);
+const m=CFG.fecha.match(/(\d{4})-(\d{1,2})-(\d{1,2})\D+(\d{1,2}):(\d{2})/);
+if(m){const D=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]),p2=n=>String(n).padStart(2,'0');
+  const dia=D.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  $('#cuando').textContent=dia.charAt(0).toUpperCase()+dia.slice(1);
+  $('#cuando2').textContent=D.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})+(D.getMinutes()?'':' en punto');
+  const gc=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`,F=new Date(D.getTime()+5*36e5);
+  const a=document.createElement('a');a.className='btn ghost ext';a.textContent='Agregar al calendario';
+  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Posada Navideña')+`&dates=${gc(D)}/${gc(F)}&location=`+encodeURIComponent(CFG.mapa);
+  $('#acts').append(a);
+  const cd=$('#cd');cd.hidden=false;
+  const cuenta=()=>{const s=Math.floor((D-new Date())/1000);
+    if(s<=0){cd.innerHTML='<div><b>¡Hoy!</b><span>Ya es la posada</span></div>';return}
+    cd.innerHTML=[[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')};
+  cuenta();setInterval(cuenta,1000)}
+
+/* cooperación */
+let A=2,K=1;
+function msg(){const n=$('#nombre').value.trim(),tot=A*CFG.adulto;
+  return `¡Hola! ${n?`Soy ${n}. `:''}Confirmo que vamos a la posada: ${A} ${pl(A,'adulto','adultos')}${K?` y ${K} ${pl(K,'niño','niños')}`:''}. Ya hice mi depósito de ${money(tot)} a la tarjeta de ${CFG.titular}; aquí te mando mi comprobante.`}
+let totPrev=0;
+function calc(){const tot=A*CFG.adulto;if(totPrev&&tot!==totPrev&&!RM)$('#tot').animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.7,.3,1.4)'});totPrev=tot;$('#nA').textContent=A;$('#nK').textContent=K;$('#tot').textContent=money(tot);
+  $('#desg').textContent=`${A} ${pl(A,'adulto','adultos')} × ${money(CFG.adulto)}`+(K?` · ${K} ${pl(K,'niño','niños')} sin costo`:'');
+  $$('.step button').forEach(b=>{const v=b.dataset.k==='A'?A:K,min=b.dataset.k==='A'?1:0;b.disabled=b.dataset.d==='-1'?v<=min:v>=30});
+  $('#wa').href=`https://wa.me/${CFG.whats}?text=`+encodeURIComponent(msg())}
+$$('.step button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;if(b.dataset.k==='A')A=Math.min(30,Math.max(1,A+d));else K=Math.min(30,Math.max(0,K+d));calc()}));
+$('#nombre').addEventListener('input',calc);
+calc();
+$('#irCoop').addEventListener('click',()=>$('#coop').scrollIntoView({behavior:RM?'auto':'smooth'}));
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+async function copiar(txt,ok){try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){
+  const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();
+  let bien=false;try{bien=document.execCommand('copy')}catch(_){}ta.remove();toast(bien?ok:'Cópialo a mano: '+txt)}}
+$('#cpNum').addEventListener('click',()=>copiar(CFG.tarjeta,'Número de tarjeta copiado'));
+$('#cpTot').addEventListener('click',()=>copiar(String(A*CFG.adulto),'Total copiado: '+money(A*CFG.adulto)));
+
+/* links externos: pestaña nueva solo cuando la página no va dentro de otra (en Claude el visor los abre por su cuenta) */
+let suelta=false;try{suelta=window.top===window.self}catch(e){}
+if(suelta)$$('a.ext').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+}
+</script>
+</body>
+</html>
