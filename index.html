@@ -12,12 +12,12 @@
 <meta property="og:url" content="https://posada-valle-crespo.github.io/">
 <meta property="og:title" content="¡Acompáñanos a nuestra Posada! 🎄">
 <meta property="og:description" content="La familia Valle Crespo te invita · Sábado 12 de diciembre, 8:00 p.m. en punto · Col. Campestre, Chetumal. Abre tu invitación y toca el regalo 🎁">
-<meta property="og:image" content="https://posada-valle-crespo.github.io/preview.jpg">
-<meta property="og:image:secure_url" content="https://posada-valle-crespo.github.io/preview.jpg">
+<meta property="og:image" content="https://posada-valle-crespo.github.io/preview.jpg?v=2">
+<meta property="og:image:secure_url" content="https://posada-valle-crespo.github.io/preview.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Invitación a la posada de la familia Valle Crespo: esferas navideñas, papel picado y nochebuenas">
+<meta property="og:image:alt" content="Invitación a la posada de la familia Valle Crespo: esferas navideñas, foquitos de colores y nochebuenas">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='26' y='4' width='12' height='9' rx='2' fill='%23dcc48e'/%3E%3Ccircle cx='32' cy='38' r='25' fill='%23ffc53d'/%3E%3Cpath d='M7 38l5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4' stroke='%23d4142f' stroke-width='3.5' fill='none'/%3E%3Ccircle cx='23' cy='27' r='5' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +25,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a warm, noisy Mexican posada, festive but neat
-   IDEA a posada night: papel picado overhead, a gift to open, esferas hanging from the garland, boletos de entrada
-   PICTURE three esferas swinging from the papel picado; they chime and throw confetti when touched
-   COLOUR deep wine night, crimson band, gold for money, papel picado in rosa mexicano, turquesa, naranja, verde
+   IDEA a posada night: a string of Christmas lights overhead, a gift to open, esferas hanging below, boletos de entrada
+   PICTURE three esferas swinging under twinkling foquitos; they chime and throw confetti when touched
+   COLOUR deep wine night, crimson band, gold for money, foquitos in rojo, oro, verde, azul, rosa
    TYPE Shrikhand (hand-painted rótulo) + Figtree
    LAYOUT laptop: esferas left, greeting + boletos right; phone: greeting, esferas, boletos, buttons */
 :root{color-scheme:dark;--bg:#2b0611;--wine:#4a0a1c;--red:#a3122b;--gold:#ffc53d;--pink:#ff3d8e;--ink:#fff4ea;--soft:#f4ccd1;--paper:#fff6ec;--pink2:#3a0716}
@@ -39,9 +39,11 @@ p{margin:0}
 .defs{position:absolute;width:0;height:0}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.picado{position:absolute;top:0;left:0;width:100%;height:96px;z-index:3;pointer-events:none;overflow:visible}
-.fl{transform-box:fill-box;transform-origin:50% 0;animation:fl 3.6s ease-in-out infinite alternate}
-@keyframes fl{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.foquitos{position:absolute;top:0;left:0;width:100%;height:96px;z-index:3;pointer-events:none;overflow:visible}
+.gl{animation:brilla 2.4s ease-in-out infinite}
+.bb{animation:prende 2.4s ease-in-out infinite}
+@keyframes brilla{0%,100%{opacity:1}50%{opacity:.12}}
+@keyframes prende{0%,100%{opacity:1}50%{opacity:.5}}
 .stars{position:absolute;inset:0;pointer-events:none}
 .stars i{position:absolute;width:12px;height:12px;scale:var(--s);background:#ffe6a0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.2}}
@@ -182,14 +184,14 @@ input:focus{outline:none;border-color:var(--gold)}
 .ib h2,.ib .de{animation:sube .8s cubic-bezier(.2,.7,.3,1) both}
 .ib .de{animation-delay:.15s}
 @keyframes sube{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:reduce){.fl,.orn,.stars i,.nb,.card::after,.btn.wa,.btn svg,.cd b,.fin .big,.box,.dots i,.ib h2,.ib .de{animation:none!important}.rv,.tk.rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.gl,.bb,.orn,.stars i,.nb,.card::after,.btn.wa,.btn svg,.cd b,.fin .big,.box,.dots i,.ib h2,.ib .de{animation:none!important}.rv,.tk.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
-  <svg class="picado" data-hole="#3c0819" aria-hidden="true"></svg>
+  <svg class="foquitos" aria-hidden="true"></svg>
   <div class="ii">
     <div class="pa"><div class="stars"></div><button class="pin" id="pinI" aria-label="Abrir el regalo"></button></div>
     <div class="ib">
@@ -204,10 +206,10 @@ input:focus{outline:none;border-color:var(--gold)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="hero">
-  <svg class="picado" data-hole="#33071a" aria-hidden="true"></svg>
+  <svg class="foquitos" aria-hidden="true"></svg>
   <div class="hg">
     <div class="ht">
-      <p class="hola" id="hola">¡Hola!</p>
+      <p class="hola" id="hola" hidden></p>
       <h1>¡Acompáñanos a nuestra Posada!</h1>
     </div>
     <div class="hp">
@@ -265,7 +267,7 @@ input:focus{outline:none;border-color:var(--gold)}
 </section>
 
 <footer class="band fin">
-  <svg class="picado" data-hole="#2b0611" aria-hidden="true"></svg>
+  <svg class="foquitos" aria-hidden="true"></svg>
   <svg class="nb" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
   <div class="cierre"><p class="big">¡No faltes!</p><p class="firma">Familia Valle Crespo</p></div>
   <svg class="nb" viewBox="0 0 100 100" aria-hidden="true"><use href="#nb" width="100" height="100"/></svg>
@@ -296,33 +298,29 @@ let quien='';
 try{quien=decodeURIComponent(location.hash.slice(1))}catch(e){}
 if(!quien){try{quien=new URLSearchParams(location.search).get('para')||''}catch(e){}}
 quien=quien.replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40).replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
-if(quien){$('#hola').textContent=`¡Hola, ${quien}!`;$('#introT').textContent=`${quien}, tienes una invitación`;$('#nombre').value=quien}
+if(quien){$('#hola').textContent=`¡Hola, ${quien}!`;$('#hola').hidden=false;$('#introT').textContent=`${quien}, tienes una invitación`;$('#nombre').value=quien}
 
-/* dibujos compartidos: nochebuena y calado del papel picado */
-let lv='',br='',br2='',ce='',cut='';
+/* dibujos compartidos: nochebuena y brillo de los foquitos */
+const LC=['#ff3b4e','#ffc53d','#2ee08a','#3db7ff','#ff5fb0'];
+let lv='',br='',br2='',ce='';
 for(let i=0;i<5;i++)lv+=`<use href="#nbg" transform="rotate(${i*72+36})"/>`;
 for(let i=0;i<7;i++)br+=`<use href="#nbr" transform="rotate(${(i*360/7).toFixed(1)})" fill="#d4142f"/>`;
 for(let i=0;i<6;i++)br2+=`<use href="#nbr" transform="rotate(${i*60+26}) scale(.64)" fill="#f42d47"/>`;
 for(let i=0;i<7;i++){const a=i*2*Math.PI/7;ce+=`<circle cx="${(Math.cos(a)*6).toFixed(1)}" cy="${(Math.sin(a)*6).toFixed(1)}" r="3.2" fill="#ffd23f"/>`}
-for(let x=9;x<=49;x+=8)cut+=`<path d="M${x} 6l3 4-3 4-3-4z"/>`;
-for(let k=0;k<6;k++)cut+=`<ellipse cx="29" cy="22.5" rx="3" ry="6.5" transform="rotate(${k*60} 29 34)"/>`;
-for(let x=8;x<=50;x+=7)cut+=`<path d="M${x} 50l3 6h-6z"/>`;
-cut+='<circle cx="29" cy="34" r="4.5"/><circle cx="9" cy="34" r="2.6"/><circle cx="49" cy="34" r="2.6"/>';
 $('#defs').innerHTML=`<path id="nbg" d="M0 0C14-16 12-40 0-58C-12-40-14-16 0 0Z" fill="#127046"/>
 <g id="nbr"><path d="M0 0C11-17 10-38 0-54C-10-38-11-17 0 0Z"/><path d="M0-6V-46" stroke="#0005" stroke-width="1.4" fill="none"/></g>
 <symbol id="nb" viewBox="-60 -60 120 120">${lv}${br}${br2}<circle r="5" fill="#5fae3b"/>${ce}</symbol>
-<g id="cutg">${cut}</g>`;
+${LC.map((c,i)=>`<radialGradient id="lg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset=".45" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}`;
 
-/* papel picado */
-const FC=['#ff3d8e','#ffc53d','#22b8c6','#ff7a1f','#1ba36d','#b55cff'];
-let zz='';for(let k=10;k>=0;k--)zz+=`L${(k*5.8).toFixed(1)} ${k%2?69:62}`;
-$$('.picado').forEach(svg=>{
-  const hole=svg.dataset.hole;
+/* foquitos de navidad: cable en guirnalda y focos que prenden y apagan en tres tiempos */
+$$('.foquitos').forEach(svg=>{
   const draw=()=>{
-    const W=svg.getBoundingClientRect().width||400,fw=58,gp=10,n=Math.ceil(W/(fw+gp))+1,off=(W-(n*(fw+gp)-gp))/2;
-    let s=`<path d="M-10 6Q${W/2} 30 ${W+10} 6" stroke="#f2dcae" stroke-width="2" fill="none"/>`;
-    for(let i=0;i<n;i++){const x=off+i*(fw+gp),t=(x+fw/2+10)/(W+20),y=6+48*t*(1-t);
-      s+=`<g transform="translate(${x.toFixed(1)} ${(y-1).toFixed(1)})"><g class="fl" style="animation-delay:${(-(i*.7)%3.6).toFixed(2)}s"><path d="M0 0H58${zz}Z" fill="${FC[i%FC.length]}"/><use href="#cutg" style="fill:${hole}"/></g></g>`}
+    const W=svg.getBoundingClientRect().width||400,m=Math.max(2,Math.round(W/150)),sp=W/m,sag=20;
+    let d='M-2 4';for(let k=0;k<m;k++)d+=`Q${(k*sp+sp/2).toFixed(1)} ${4+sag*2} ${((k+1)*sp+(k===m-1?2:0)).toFixed(1)} 4`;
+    let s=`<path d="${d}" stroke="#173d27" stroke-width="2.4" fill="none"/>`;
+    const n=Math.max(6,Math.round(W/44)),gap=W/n;
+    for(let i=0;i<n;i++){const x=gap*(i+.5),t=(x%sp)/sp,y=4+sag*4*t*(1-t),ang=Math.atan(sag*4*(1-2*t)/sp)*57.3+(i%2?8:-8),c=i%LC.length,dl=(-(i%3)*.8).toFixed(1);
+      s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><circle class="gl" cy="17" r="20" fill="url(#lg${c})" style="animation-delay:${dl}s"/><rect x="-3.5" y="-1" width="7" height="8" rx="1.5" fill="#173d27"/><path class="bb" d="M0 6C-7 9-8 18-5 23C-3 27 3 27 5 23C8 18 7 9 0 6Z" fill="${LC[c]}" style="animation-delay:${dl}s"/><ellipse cx="-2.3" cy="14" rx="1.6" ry="3.6" fill="#fff" opacity=".55"/></g>`}
     svg.innerHTML=s};
   const roP=new ResizeObserver(draw);roP.observe(svg)});
 
@@ -353,7 +351,7 @@ function regalo(){
 <rect x="96" y="226" width="228" height="7" rx="3.5" fill="#fff" opacity=".28"/>
 <rect x="196" y="210" width="28" height="24" rx="9" fill="#ffb21f"/></g></g></svg>`}
 
-/* esferas colgando del papel picado */
+/* esferas colgando bajo los foquitos */
 const ESF=[{x:110,l:190,r:56,c:'#d4142f',k:'banda',f:1046.5,d:3.2},{x:236,l:290,r:82,c:'#ffc53d',k:'zig',f:784,d:3.9},{x:356,l:160,r:48,c:'#22b8c6',k:'puntos',f:1318.5,d:2.8}];
 function esferas(){
   let df='<radialGradient id="osh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>',g='';
