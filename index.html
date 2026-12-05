@@ -428,6 +428,10 @@ function callar(){clearTimeout(musT);if(mus){const g=mus;g.gain.setTargetAtTime(
 const mb=$('#music');
 function musica(on){if(on&&!mus){if(!sonar())return}else if(!on)callar();mb.setAttribute('aria-pressed',on);mb.querySelector('span').textContent=on?'Pausar':'Música'}
 mb.addEventListener('click',()=>musica(!mus));
+/* si salen de la página o cambian de app, la música se pausa */
+const fuera=()=>{if(mus)musica(false)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fuera()});
+addEventListener('pagehide',fuera);
 const vibra=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 function mecer(b){if(RM)return;const d=rnd()<.5?-1:1;
