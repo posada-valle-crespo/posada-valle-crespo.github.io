@@ -222,7 +222,7 @@ input:focus{outline:none;border-color:var(--gold)}
       <p class="lead"><b class="fam">La familia Valle Crespo te invita</b> a celebrar con nosotros esta Navidad. Los niños son nuestros invitados especiales.</p>
       <div class="tix">
         <a class="tk tkl ext" id="donde"><small>Dónde</small><b>Av. Efraín Aguilar #386</b><span>Col. Campestre, Chetumal</span><em>Toca para ver el mapa ›</em></a>
-        <div class="tk"><small>Cooperación</small><b>Adultos $500</b><span>Niños sin costo</span></div>
+        <div class="tk"><small>Cooperación</small><b>Adultos $600</b><span>Niños $100</span></div>
         <div class="tk"><small>Cuándo</small><b id="cuando">Sábado 12 de diciembre</b><span id="cuando2">8:00 p.m. en punto</span></div>
       </div>
       <div class="acts" id="acts">
@@ -238,13 +238,13 @@ input:focus{outline:none;border-color:var(--gold)}
   <div class="in">
     <div class="intro-t">
       <h2>Tu cooperación</h2>
-      <p>Cada adulto aporta $500. Los niños no pagan: son nuestros invitados especiales. Calcula lo de tu familia, deposita y avísanos.</p>
+      <p>Cada adulto aporta $600 y cada niño $100. Calcula lo de tu familia, deposita y avísanos.</p>
       <div class="panel">
-        <div class="row"><div><b>Adultos</b><span>$500 cada uno</span></div>
+        <div class="row"><div><b>Adultos</b><span>$600 cada uno</span></div>
           <div class="step"><button data-k="A" data-d="-1" aria-label="Quitar un adulto">−</button><output id="nA">2</output><button data-k="A" data-d="1" aria-label="Agregar un adulto">+</button></div></div>
-        <div class="row"><div><b>Niños</b><span>Sin costo</span></div>
+        <div class="row"><div><b>Niños</b><span>$100 cada uno</span></div>
           <div class="step"><button data-k="K" data-d="-1" aria-label="Quitar un niño">−</button><output id="nK">1</output><button data-k="K" data-d="1" aria-label="Agregar un niño">+</button></div></div>
-        <div class="total" aria-live="polite"><small>Total a depositar</small><span class="big" id="tot">$1,000</span><p id="desg">2 adultos × $500 · 1 niño sin costo</p></div>
+        <div class="total" aria-live="polite"><small>Total a depositar</small><span class="big" id="tot">$1,300</span><p id="desg">2 adultos × $600 · 1 niño × $100</p></div>
       </div>
     </div>
     <div class="pay">
@@ -282,7 +282,8 @@ input:focus{outline:none;border-color:var(--gold)}
 const CFG={
   fecha:'2026-12-12 20:00',
   mapa:'Av Efraín Aguilar 386, Campestre, 77030 Chetumal, Q.R.',
-  adulto:500,
+  adulto:600,
+  nino:100,
   tarjeta:'4152314265896400',
   titular:'Luz María Crespo Fitch',
   whats:'529838390918'
@@ -473,11 +474,12 @@ if(m){const D=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]),p2=n=>String(n).padStart(
 
 /* cooperación */
 let A=2,K=1;
-function msg(){const n=$('#nombre').value.trim(),tot=A*CFG.adulto;
+function msg(){const n=$("#nombre").value.trim(),tot=total();
   return `¡Hola! ${n?`Soy ${n}. `:''}Confirmo que vamos a la posada: ${A} ${pl(A,'adulto','adultos')}${K?` y ${K} ${pl(K,'niño','niños')}`:''}. Ya hice mi depósito de ${money(tot)} a la tarjeta de ${CFG.titular}; aquí te mando mi comprobante.`}
 let totPrev=0;
-function calc(){const tot=A*CFG.adulto;if(totPrev&&tot!==totPrev&&!RM)$('#tot').animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.7,.3,1.4)'});totPrev=tot;$('#nA').textContent=A;$('#nK').textContent=K;$('#tot').textContent=money(tot);
-  $('#desg').textContent=`${A} ${pl(A,'adulto','adultos')} × ${money(CFG.adulto)}`+(K?` · ${K} ${pl(K,'niño','niños')} sin costo`:'');
+const total=()=>A*CFG.adulto+K*CFG.nino;
+function calc(){const tot=total();if(totPrev&&tot!==totPrev&&!RM)$('#tot').animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.7,.3,1.4)'});totPrev=tot;$('#nA').textContent=A;$('#nK').textContent=K;$('#tot').textContent=money(tot);
+  $('#desg').textContent=`${A} ${pl(A,'adulto','adultos')} × ${money(CFG.adulto)}`+(K?` · ${K} ${pl(K,"niño","niños")} × ${money(CFG.nino)}`:'');
   $$('.step button').forEach(b=>{const v=b.dataset.k==='A'?A:K,min=b.dataset.k==='A'?1:0;b.disabled=b.dataset.d==='-1'?v<=min:v>=30});
   $('#wa').href=`https://wa.me/${CFG.whats}?text=`+encodeURIComponent(msg())}
 $$('.step button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;if(b.dataset.k==='A')A=Math.min(30,Math.max(1,A+d));else K=Math.min(30,Math.max(0,K+d));calc()}));
@@ -490,7 +492,7 @@ async function copiar(txt,ok){try{await navigator.clipboard.writeText(txt);toast
   const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();
   let bien=false;try{bien=document.execCommand('copy')}catch(_){}ta.remove();toast(bien?ok:'Cópialo a mano: '+txt)}}
 $('#cpNum').addEventListener('click',()=>copiar(CFG.tarjeta,'Número de tarjeta copiado'));
-$('#cpTot').addEventListener('click',()=>copiar(String(A*CFG.adulto),'Total copiado: '+money(A*CFG.adulto)));
+$('#cpTot').addEventListener('click',()=>copiar(String(total()),'Total copiado: '+money(total())));
 
 /* links externos: pestaña nueva solo cuando la página no va dentro de otra (en Claude el visor los abre por su cuenta) */
 let suelta=false;try{suelta=window.top===window.self}catch(e){}
